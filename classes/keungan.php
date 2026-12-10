@@ -1,6 +1,5 @@
 <?php
 class Keuangan {
-    // Encapsulation: properti private agar tidak diubah sembarangan dari luar class
     private $transaksi = [];
     private $batasHemat = 500000;
 
@@ -8,7 +7,6 @@ class Keuangan {
         $this->transaksi = $dataAwal;
     }
 
-    // Logika 1 (if) & Logika 2 (switch-case): validasi input & format kategori
     public function tambahTransaksi($keterangan, $jenis, $kategori, $nominal) {
         if (empty(trim($keterangan)) || (int)$nominal <= 0) {
             return "Keterangan harus diisi dan nominal harus lebih dari 0.";
@@ -47,7 +45,6 @@ class Keuangan {
         return $this->transaksi;
     }
 
-    // Perulangan foreach + if untuk menghitung pemasukan, pengeluaran, dan saldo
     public function hitungRingkasan() {
         $totalMasuk = 0;
         $totalKeluar = 0;
@@ -67,7 +64,6 @@ class Keuangan {
         ];
     }
 
-    // Logika 3 (if-elseif-else): menentukan status kondisi keuangan
     public function cekStatusKeuangan($saldo, $totalKeluar) {
         if ($saldo < 0) {
             return [
